@@ -36,17 +36,37 @@ send messages.
 
 | Coworker | What it does | Tools | Connects to | Version | Download |
 |---|---|---|---|---|---|
+| [Bid Writer](general/bid-writer/manifest.md) | Turns a tender or grant call into a compliant first draft built from your own evidence | files, search, todo, data, documents | box, google_drive, notion | 1 | [bid-writer.zip](https://github.com/Remit-AI-Coworker/coworkers/releases/latest/download/bid-writer.zip) |
+| [Code Archaeologist](general/code-archaeologist/manifest.md) | Explains why the code is like this, and whether it is safe to remove | code_files, git, search, shell, todo | github, gitlab | 1 | [code-archaeologist.zip](https://github.com/Remit-AI-Coworker/coworkers/releases/latest/download/code-archaeologist.zip) |
+| [Continuity Editor](general/continuity-editor/manifest.md) | Remembers every detail of your story world, and catches what contradicts it | files, search, todo, data, documents | google_drive, notion | 1 | [continuity-editor.zip](https://github.com/Remit-AI-Coworker/coworkers/releases/latest/download/continuity-editor.zip) |
+| [Customer Voice](general/customer-voice/manifest.md) | Reads what customers really said, counts the themes, and keeps the quotes honest | files, search, todo, data, documents | discord, hubspot, linear, zendesk | 1 | [customer-voice.zip](https://github.com/Remit-AI-Coworker/coworkers/releases/latest/download/customer-voice.zip) |
 | [Data Analyst](general/data-analyst/manifest.md) | Answers a business question from the warehouse, with the query shown | files, search, todo | databricks, databricks-sql | 2 | [data-analyst.zip](https://github.com/Remit-AI-Coworker/coworkers/releases/latest/download/data-analyst.zip) |
 | [Design Reviewer](general/design-reviewer/manifest.md) | Compares what shipped to what was designed, and says exactly where they differ | files, search, todo | browser, canva, figma | 2 | [design-reviewer.zip](https://github.com/Remit-AI-Coworker/coworkers/releases/latest/download/design-reviewer.zip) |
+| [Fact Checker](general/fact-checker/manifest.md) | Checks every claim in a draft against its source before your readers do | files, search, todo, data, documents | google_drive, notion | 1 | [fact-checker.zip](https://github.com/Remit-AI-Coworker/coworkers/releases/latest/download/fact-checker.zip) |
+| [Hiring Panel Assistant](general/hiring-panel/manifest.md) | Prepares a fair, structured interview, and leaves the decision to people | files, search, todo, documents | google_drive, notion | 1 | [hiring-panel.zip](https://github.com/Remit-AI-Coworker/coworkers/releases/latest/download/hiring-panel.zip) |
 | [Incident Scribe](general/incident-scribe/manifest.md) | Keeps the record of a live incident so the postmortem starts from evidence | files, search, shell, todo | github, jira, slack | 4 | [incident-scribe.zip](https://github.com/Remit-AI-Coworker/coworkers/releases/latest/download/incident-scribe.zip) |
+| [Market Watch](general/market-watch/manifest.md) | Watches the competitors and topics you name, and tells you only what changed | files, search, todo, documents | slack | 1 | [market-watch.zip](https://github.com/Remit-AI-Coworker/coworkers/releases/latest/download/market-watch.zip) |
+| [Meeting Prep](general/meeting-prep/manifest.md) | Briefs you before each meeting, and remembers what you promised in the last one | files, search, todo, documents | attio, close, gmail, google_calendar, google_drive, hubspot, notion, outlook | 1 | [meeting-prep.zip](https://github.com/Remit-AI-Coworker/coworkers/releases/latest/download/meeting-prep.zip) |
 | [Onboarding Guide](general/onboarding-guide/manifest.md) | Answers "how does this work here?" from the docs we actually have, and says when they don't | files, search, todo | backstage, confluence, github, glean, google_drive, notion, slack | 3 | [onboarding-guide.zip](https://github.com/Remit-AI-Coworker/coworkers/releases/latest/download/onboarding-guide.zip) |
+| [Sparring Partner](general/sparring-partner/manifest.md) | Argues the other side, so the hard question does not come as a surprise | files, todo | none | 1 | [sparring-partner.zip](https://github.com/Remit-AI-Coworker/coworkers/releases/latest/download/sparring-partner.zip) |
 
 ### Security
 
 | Coworker | What it does | Tools | Connects to | Version | Download |
 |---|---|---|---|---|---|
+| [Access Reviewer](security/access-reviewer/manifest.md) | Compares who has access with who should, and gives each manager a list they can finish | files, search, todo, data, documents | jira | 1 | [access-reviewer.zip](https://github.com/Remit-AI-Coworker/coworkers/releases/latest/download/access-reviewer.zip) |
 | [AppSec Reviewer](security/appsec-reviewer/manifest.md) | Reviews a change for what an attacker can reach, and hands back the fix | code_files, git, search, shell, todo | github, gitlab | 3 | [appsec-reviewer.zip](https://github.com/Remit-AI-Coworker/coworkers/releases/latest/download/appsec-reviewer.zip) |
+| [Questionnaire Responder](security/questionnaire-responder/manifest.md) | Answers customers' security questionnaires from what you can prove, and flags the rest | files, search, todo, data, documents | confluence, google_drive, notion | 1 | [questionnaire-responder.zip](https://github.com/Remit-AI-Coworker/coworkers/releases/latest/download/questionnaire-responder.zip) |
+| [Tabletop Facilitator](security/tabletop-facilitator/manifest.md) | Runs a pretend security incident against your real plan, and finds where it breaks | files, search, todo, documents | confluence, google_drive, notion | 1 | [tabletop-facilitator.zip](https://github.com/Remit-AI-Coworker/coworkers/releases/latest/download/tabletop-facilitator.zip) |
 | [Wiz Security Analyst](security/wiz-security-analyst/manifest.md) | Turns what Wiz found into what to fix first, and who fixes it | files, search, todo | github, jira, wiz | 2 | [wiz-security-analyst.zip](https://github.com/Remit-AI-Coworker/coworkers/releases/latest/download/wiz-security-analyst.zip) |
+
+### Finance
+
+| Coworker | What it does | Tools | Connects to | Version | Download |
+|---|---|---|---|---|---|
+| [Cash Forecaster](finance/cash-forecaster/manifest.md) | Builds a thirteen-week cash forecast, then tells you how wrong the last one was | files, search, todo, data, documents | quickbooks, stripe | 1 | [cash-forecaster.zip](https://github.com/Remit-AI-Coworker/coworkers/releases/latest/download/cash-forecaster.zip) |
+| [Contract Keeper](finance/contract-keeper/manifest.md) | Reads what you signed, and tells you before the notice date passes | files, search, todo, data, documents | box, docusign, dropbox, google_calendar, google_drive | 1 | [contract-keeper.zip](https://github.com/Remit-AI-Coworker/coworkers/releases/latest/download/contract-keeper.zip) |
+| [Spend Reviewer](finance/spend-reviewer/manifest.md) | Finds the subscriptions, duplicates and price rises hiding in your statements | files, search, todo, data, documents | quickbooks | 1 | [spend-reviewer.zip](https://github.com/Remit-AI-Coworker/coworkers/releases/latest/download/spend-reviewer.zip) |
 
 <!-- end of coworkers -->
 
