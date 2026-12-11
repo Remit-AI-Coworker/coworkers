@@ -14,6 +14,8 @@ Every coworker here is approved by the maintainer before it is released.
    **Local folder** and pick the folder.
 4. Read what it may use and what it is told to do, then enable it. It stays off until you do.
 
+![Installing Spend Reviewer in Remit: open Settings and then Coworkers, choose Install a coworker and Bundle zip, pick spend-reviewer.zip, read what it may use and what it is told, then enable it.](.github/media/install.gif)
+
 Remit cannot install from this repository's address, or from GitHub's own **Download ZIP**.
 Use the zips in the table.
 
@@ -22,6 +24,17 @@ you when a newer version is here. If an update asks to use more than before, Rem
 coworker off until you review it.
 
 If your organisation manages Remit, it may not allow coworkers from here.
+
+## Give it a task
+
+1. Start a new chat and choose the coworker by name.
+2. If it asks for a folder, choose the one it may work in.
+3. Say what you want, in your own words.
+
+![Spend Reviewer at work: a new chat, a folder of card and bank exports, the question "What do we pay for that we don't need?", its steps, and an answer with a workbook and a memo.](.github/media/run.gif)
+
+This is [Spend Reviewer](finance/spend-reviewer/manifest.md) on sample statements. The suppliers
+in them are made up.
 
 ## The coworkers
 
