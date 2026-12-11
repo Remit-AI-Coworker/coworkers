@@ -49,6 +49,7 @@ send messages.
 
 | Coworker | What it does | Tools | Connects to | Version | Download |
 |---|---|---|---|---|---|
+| [Art Director](general/art-director/manifest.md) | Turns a brief into pictures that look like your brand, and says which ones are not ready | files, todo | google_drive, notion | 1 | [art-director.zip](https://github.com/Remit-AI-Coworker/coworkers/releases/latest/download/art-director.zip) |
 | [Bid Writer](general/bid-writer/manifest.md) | Turns a tender or grant call into a compliant first draft built from your own evidence | files, search, todo, data, documents | box, google_drive, notion | 1 | [bid-writer.zip](https://github.com/Remit-AI-Coworker/coworkers/releases/latest/download/bid-writer.zip) |
 | [Code Archaeologist](general/code-archaeologist/manifest.md) | Explains why the code is like this, and whether it is safe to remove | code_files, git, search, shell, todo | github, gitlab | 1 | [code-archaeologist.zip](https://github.com/Remit-AI-Coworker/coworkers/releases/latest/download/code-archaeologist.zip) |
 | [Continuity Editor](general/continuity-editor/manifest.md) | Remembers every detail of your story world, and catches what contradicts it | files, search, todo, data, documents | google_drive, notion | 1 | [continuity-editor.zip](https://github.com/Remit-AI-Coworker/coworkers/releases/latest/download/continuity-editor.zip) |
