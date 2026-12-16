@@ -50,8 +50,8 @@ asks you what to watch first, and saves your answers as notes that its workers r
   alert on GitHub, or CrowdStrike detections while Falcon MCP is on.
 - **Its workers have no MCP server's tools.** Remit gives those only to a conversation you opened
   in its window, so the lead does the Splunk searches. After you restart Remit, open the lead's
-  conversation before its next sweep, or it has no Splunk either. For the same reason leave Falcon
-  MCP off: with it on, the endpoint worker cannot read a host.
+  conversation before its next sweep, or it has no Splunk either. For the same reason, connect Jira
+  with an API token and leave Falcon MCP off.
 
 **Fit it to your organisation.** Most of what is yours goes in the lead's notes: which alerts
 count, what is expected, who owns what, and who to call. To change what a coworker can reach, open
