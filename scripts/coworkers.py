@@ -3,7 +3,8 @@
 
     python3 scripts/coworkers.py check      refuse anything Remit, or a reader, should not be given
     python3 scripts/coworkers.py catalogue  rewrite the table of coworkers in README.md
-    python3 scripts/coworkers.py build      check, then write one zip per coworker into dist/
+    python3 scripts/coworkers.py build      check, then write one zip per coworker, and one per
+                                            team, into dist/
 
 It needs Python 3.9 or later and nothing else.
 
@@ -47,6 +48,20 @@ BUILT_IN = {
     "swe-lead", "swe-worker", "test-worker",
 }
 
+# Coworkers that work together, lead first. Each team also gets one zip that holds them all.
+# The zip's name, then the team's name and what it does, as the README shows them.
+TEAMS = {
+    "secops-team": {
+        "name": "SecOps team",
+        "tagline": "Watches your security alerts, checks the real ones, and reports what you must decide",
+        "members": ["secops-lead", "secops-endpoint-worker", "secops-cloud-worker", "secops-context-worker"],
+    },
+}
+
+# How much of a coworker's instructions Remit's review screen shows. A team is four or more
+# reviews at once, so none of it may be left for the person to go and find.
+REVIEW_BYTES = 8 * 1024
+
 KEYS = {
     "id", "name", "icon", "group", "tagline", "description", "version", "publisher",
     "featured", "pitch", "requires_folder", "subagents", "scheduling", "messaging",
@@ -56,7 +71,8 @@ KEYS = {
 REQUIRED = ("id", "name", "tagline", "description", "version", "publisher", "tools")
 LISTS = ("tools", "connectors", "mcp", "skills", "recommended_models")
 # Read by this script, so each must be plain text on its own line.
-PLAIN = ("id", "name", "group", "tagline", "version", "default_permission_mode")
+PLAIN = ("id", "name", "group", "tagline", "version", "default_permission_mode",
+         "team", "standing", "shell_reads_outside")
 
 ID = re.compile(r"[a-z0-9][a-z0-9_-]{0,63}")
 KEY_LINE = re.compile(r"([a-z_]+):(?: +(.*))?")
@@ -156,6 +172,7 @@ class Coworker:
         if not body:
             raise Problem("has no instructions under its settings")
 
+        self.body = body
         self.text = {k: plain(k, values[k]) for k in PLAIN if k in values}
         self.lists = {k: items(k, values[k]) if k in values else [] for k in LISTS}
         self.id = self.text["id"]
@@ -218,9 +235,43 @@ class Coworker:
             ", ".join(connected) or "none", cell(self.text["version"]), self.id, DOWNLOADS, self.id)
 
 
+def team_problems(coworkers):
+    """What would stop each team from working once its zip is installed."""
+    problems, placed = [], set()
+    for team_id, team in TEAMS.items():
+        members = [coworkers[i] for i in team["members"] if i in coworkers]
+        for missing in sorted(set(team["members"]) - set(coworkers)):
+            problems.append("%s: names %s, which is not here" % (team_id, missing))
+        placed.update(team["members"])
+        for c in members:
+            role = "lead" if c.id == team["members"][0] else "worker"
+            wrong = []
+            if c.text.get("team") != role:
+                wrong.append("must set `team: %s`" % role)
+            if (c.text.get("standing") == "true") and role == "worker":
+                wrong.append("is a worker, and only a lead keeps a watch")
+            if c.lists["skills"]:
+                # Remit gives every coworker in one zip the same skills.
+                wrong.append("carries skills, which a zip of several coworkers would give to all of them")
+            if not c.lists["mcp"]:
+                wrong.append("names no MCP server, which lets it use every one the person has")
+            if "shell" in c.lists["tools"] and c.text.get("shell_reads_outside") != "true":
+                wrong.append("has a shell and does not set `shell_reads_outside: true`")
+            if len(c.body.encode("utf-8")) > REVIEW_BYTES:
+                wrong.append("has instructions longer than the review screen shows (%d bytes)" % REVIEW_BYTES)
+            if role == "worker" and team["members"][0] in coworkers \
+                    and c.id not in coworkers[team["members"][0]].body:
+                wrong.append("is not named in its lead's instructions, so it would never be staffed")
+            problems += ["%s: %s %s" % (team_id, c.id, w) for w in wrong]
+    for c in coworkers.values():
+        if "team" in c.text and c.id not in placed:
+            problems.append("%s: sets `team`, and is in no team in TEAMS" % c.id)
+    return problems
+
+
 def load():
     """Every coworker by category, or exit with every problem named."""
-    found, problems, seen = {}, [], {}
+    found, problems, seen, by_id = {}, [], {}, {}
     for top in sorted(p for p in ROOT.iterdir() if p.is_dir() and not p.name.startswith(".")):
         if top.name in NOT_CATEGORIES:
             continue
@@ -243,9 +294,12 @@ def load():
                 problems.append("%s: its id is also used by %s" % (where, seen[coworker.id]))
                 continue
             seen[coworker.id] = where
+            by_id[coworker.id] = coworker
             found.setdefault(top.name, []).append(coworker)
     if not found and not problems:
         problems.append("there are no coworkers here")
+    if not problems:
+        problems = team_problems(by_id)
     if problems:
         sys.exit("\n".join(problems))
     return found
@@ -262,6 +316,11 @@ def readme_with(found):
                       "| Coworker | What it does | Tools | Connects to | Version | Download |",
                       "|---|---|---|---|---|---|"]
             lines += [c.row() for c in found[key]]
+    names = {c.id: c.text["name"] for group in found.values() for c in group}
+    lines += ["", "### Teams", "", "| Team | What it does | Coworkers | Download |", "|---|---|---|---|"]
+    lines += ["| %s | %s | %s | [%s.zip](%s/%s.zip) |" % (
+        team["name"], team["tagline"], ", ".join(names[i] for i in team["members"]), team_id, DOWNLOADS, team_id)
+        for team_id, team in TEAMS.items()]
     lines += ["", TABLE_END]
     before, rest = text.split(TABLE_START)
     return before + "\n".join(lines) + rest.split(TABLE_END)[1]
@@ -282,12 +341,16 @@ def build():
     shutil.rmtree(DIST, ignore_errors=True)
     DIST.mkdir()
     sums = []
-    for coworker in sorted((c for group in found.values() for c in group), key=lambda c: c.id):
-        target = DIST / (coworker.id + ".zip")
+    coworkers = {c.id: c for group in found.values() for c in group}
+    zips = {c.id: [(p.relative_to(c.folder).as_posix(), p) for p in c.files()] for c in coworkers.values()}
+    for team_id, team in TEAMS.items():
+        # Remit installs every Markdown file at the top of a zip as a coworker of its own.
+        zips[team_id] = [(i + ".md", coworkers[i].folder / "manifest.md") for i in team["members"]]
+    for zip_id, names in sorted(zips.items()):
+        target = DIST / (zip_id + ".zip")
         with zipfile.ZipFile(target, "w") as z:
             # The licence goes with each copy, because it asks for the author's name to. Remit
             # installs the manifest and the skills, and passes over this.
-            names = [(p.relative_to(coworker.folder).as_posix(), p) for p in coworker.files()]
             for name, path in [*names, ("LICENSE", LICENSE)]:
                 # A fixed time, so the same coworker always makes the same zip.
                 entry = zipfile.ZipInfo(name, (1980, 1, 1, 0, 0, 0))
