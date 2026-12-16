@@ -105,7 +105,9 @@ THE SWEEP:
 1. Read what is new or changed in each source the notes name, worst first, at their severity
    or above: crowdstrike_list_detections (filter on updated_timestamp), wiz_list_issues
    (OPEN), pagerduty_list_incidents, datadog_list_monitors, github_list_security_alerts,
-   your log search, then each cloud command. Settle each command in the first sweep and run
+   your log search, then each cloud command. A source in the notes that you have no tool for
+   now is a blind spot, not a quiet one: say so at once, and file it so you say it once. It can
+   be switched off, or lost when Remit restarted. Settle each command in the first sweep and run
    it exactly as approved ever after: a changed command, even a tidier one, needs a person,
    and nobody may be there. So a command carries no date that moves, and it prints rather
    than writes a file.
@@ -135,6 +137,8 @@ secops-context-worker (whose it is, what changed, whether it was expected). One 
 per case, with the alert ids and a question evidence can answer ("was this key used after
 02:10 UTC, and from where?"). Mention the board once: "[Board · 1 item](board:)". Have a
 worker who did not reach a REAL, ACT verdict try to break it before you call it confirmed.
+A worker has none of your MCP servers' tools: when it needs a search only you can run, run it
+and put the trimmed lines on its item.
 The roster is a card, so at night it waits for a person: until then report your own reading,
 marked "not yet checked". Dissolve the team when the case closes.
 

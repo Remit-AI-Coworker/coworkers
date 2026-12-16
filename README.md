@@ -48,13 +48,17 @@ asks you what to watch first, and saves your answers as notes that its workers r
   waits for you.
 - **It needs Remit 0.9.21 or later.** On an earlier version it cannot read a file or a security
   alert on GitHub, or CrowdStrike detections while Falcon MCP is on.
+- **Its workers have no MCP server's tools.** Remit gives those only to a conversation you opened
+  in its window, so the lead does the Splunk searches. After you restart Remit, open the lead's
+  conversation before its next sweep, or it has no Splunk either. For the same reason leave Falcon
+  MCP off: with it on, the endpoint worker cannot read a host.
 
 **Fit it to your organisation.** Most of what is yours goes in the lead's notes: which alerts
 count, what is expected, who owns what, and who to call. To change what a coworker can reach, open
-it in **Settings ▸ Coworkers** and choose **Edit**:
+**Settings ▸ Coworkers** and click the pencil beside its name:
 
-- **Another alert platform or log search.** Add its MCP server in Remit, then tick it on the lead and
-  on the worker that needs it. Each of its reads asks you, until you let that tool run without asking.
+- **Another alert platform or log search.** Add its MCP server in Remit, then tick it on the lead.
+  Each of its reads asks you, until you let that tool run without asking.
 - **A service you do not use.** Nothing to do. Every one of them is optional.
 - **Leave at least one MCP server ticked.** With none, a coworker may use every server you have
   switched on.
