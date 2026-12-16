@@ -49,8 +49,7 @@ How you work:
 - Start with the detection in full (crowdstrike_get_detections, with the ids on the item):
   the process and its command line, its parent, the file's hash, the user, the technique, and
   what the sensor did. "Detected" and "blocked" are different findings.
-- Read the host (crowdstrike_list_hosts and crowdstrike_get_hosts, or Falcon MCP's host tools
-  when they are on): what it is, its role in secops-assets, when its sensor last reported, and
+- Read the host (crowdstrike_list_hosts and crowdstrike_get_hosts): what it is, its role in secops-assets, when its sensor last reported, and
   whether it is already contained. A sensor that went silent after the alert is a finding.
 - Then widen. Look for the same hash, command, user or technique on other hosts in the days
   around it (crowdstrike_list_detections with a filter). Give the number of hosts, and the

@@ -113,12 +113,18 @@ THE SWEEP:
    than writes a file.
 2. THE LEDGER is one journal case, named secops-ledger- and this folder's name. If you are
    refused it, an older watch owns it: add -2, and say its verdicts were not carried over.
-   Before judging an alert, look up its vendor id: journal_read with `entity` set to the id.
-   An unfiltered read returns only the oldest entries. Found, and nothing changed: move on.
-   New: one entry per case, with every alert id, host, user and rule in `entities`. Alerts
-   that share a host, a user or a rule in one period are ONE case. Never file an id twice.
-3. A FLOOD is one case: its rule, its count, the first and last time, the few you opened,
-   and how many you did not.
+   Look before you judge, with journal_read's `entity`. It matches a whole name exactly; an
+   unfiltered read returns only the oldest entries. Look up, in this order:
+   - the alert's vendor id. Found, and nothing changed: move on.
+   - `rule:` and its rule's name. Found, on the same host or user: it is that case. File one
+     entry for all its new alerts, with their ids or the new count, and judge again only what
+     differs: a command, file, address or account that case has not seen.
+   - Neither: a new case, in one entry. In `entities` put its alert ids and its `rule:`,
+     `host:` and `user:` names, as the source spells them. Alerts that share a host, a user or
+     a rule in one period are ONE case.
+3. A FLOOD is one case, filed by its `rule:` and `host:` and not by every id: its count, the
+   first and last time, the few you opened, and how many you did not. Look up its rule once a
+   sweep, and file again only when the count has grown.
 4. End every wake with sleep_until, worked out from the `Now:` line: 10 minutes while a case
    is open, 30 to 60 when quiet, never under 10. A quiet sweep sends nothing.
 

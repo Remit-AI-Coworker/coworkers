@@ -46,12 +46,15 @@ asks you what to watch first, and saves your answers as notes that its workers r
 - **It asks before each new command.** If you approve the watch's commands for the conversation on
   its first sweep, a quiet sweep asks nothing. Staffing the workers always asks, so at night it
   waits for you.
-- **It needs Remit 0.9.21 or later.** On an earlier version it cannot read a file or a security
-  alert on GitHub, or CrowdStrike detections while Falcon MCP is on.
+- **It needs Remit 0.9.21 or later.** An earlier version cannot read a file or a security alert on
+  GitHub.
 - **Its workers have no MCP server's tools.** Remit gives those only to a conversation you opened
   in its window, so the lead does the Splunk searches. After you restart Remit, open the lead's
-  conversation before its next sweep, or it has no Splunk either. For the same reason, connect Jira
-  with an API token and leave Falcon MCP off.
+  conversation before its next sweep. If the lead says it has lost Splunk, switch Splunk off and
+  on again under **Access** in its conversation.
+- **Connect Jira with an API token, and leave Falcon MCP off.** Connected the other way, each takes
+  its tools from an MCP server: the workers then have no Jira, and cannot read a host in
+  CrowdStrike.
 
 **Fit it to your organisation.** Most of what is yours goes in the lead's notes: which alerts
 count, what is expected, who owns what, and who to call. To change what a coworker can reach, open
