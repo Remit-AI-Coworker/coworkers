@@ -46,10 +46,10 @@ asks you what to watch first, and saves your answers as notes that its workers r
 - **It asks before each new command.** If you approve the watch's commands for the conversation on
   its first sweep, a quiet sweep asks nothing. Staffing the workers always asks, so at night it
   waits for you.
-- **It needs Remit 0.9.21 or later.** An earlier version cannot read a file or a security alert on
-  GitHub, and gives its workers no MCP server's tools.
-- **If Splunk was down when the lead started,** the lead tells you, and goes on without it also when
-  Splunk is back. Switch Splunk off and on again under **Access** in the lead's conversation.
+- **It needs a Remit newer than 0.9.20.** An earlier version cannot read a file or a security alert
+  on GitHub, and gives its workers no MCP server's tools.
+- **If Splunk was down when the lead started,** the lead tells you and goes on without it. It has
+  Splunk again at its next turn after Splunk is back.
 
 **Fit it to your organisation.** Most of what is yours goes in the lead's notes: which alerts
 count, what is expected, who owns what, and who to call. To change what a coworker can reach, open
